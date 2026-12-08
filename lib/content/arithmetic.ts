@@ -37,6 +37,17 @@ export const arithmetic: Section = {
         "\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}",
         "(a/b) ÷ (c/d) = (a/b)·(d/c)",
       ),
+      example(
+        "Compute 1/2 + 1/3.",
+        "Вычислите 1/2 + 1/3.",
+        [
+          ["Find a common denominator for 2 and 3: it is 6.", "Находим общий знаменатель для 2 и 3: это 6."],
+          ["Rewrite: 1/2 = 3/6 and 1/3 = 2/6.", "Переписываем: 1/2 = 3/6 и 1/3 = 2/6."],
+          ["Add the numerators: 3/6 + 2/6 = 5/6.", "Складываем числители: 3/6 + 2/6 = 5/6."],
+        ],
+        "5/6.",
+        "5/6.",
+      ),
     ]),
     topic("decimals-percentages", "Decimals and Percentages", "Десятичные дроби и проценты", [
       p(

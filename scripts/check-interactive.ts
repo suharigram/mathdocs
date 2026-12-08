@@ -5,6 +5,9 @@ let missingChoices: string[] = [];
 let missingHints: string[] = [];
 let badCorrect: string[] = [];
 let fewChoices: string[] = [];
+let answerMismatch: string[] = [];
+
+const norm = (s: string) => s.replace(/\s+/g, "").toLowerCase();
 
 for (const s of sections) {
   for (const p of s.problems) {
@@ -18,6 +21,12 @@ for (const s of sections) {
     const correct = p.choices.filter((c) => c.correct);
     if (correct.length !== 1) {
       badCorrect.push(`${key} (${correct.length} correct)`);
+    } else {
+      const a = norm(p.answer.ru);
+      const c = norm(correct[0].text);
+      if (!a.includes(c) && !c.includes(a)) {
+        answerMismatch.push(`${key}: ответ="${p.answer.ru}" вариант="${correct[0].text}"`);
+      }
     }
     if (!p.hints || p.hints.length < 2) {
       missingHints.push(key);
@@ -34,6 +43,8 @@ console.log(`Не ровно 1 верный: ${badCorrect.length}`);
 if (badCorrect.length) console.log("  " + badCorrect.join(", "));
 console.log(`Без подсказок (<2): ${missingHints.length}`);
 if (missingHints.length) console.log("  " + missingHints.join(", "));
+console.log(`Верный вариант не совпал с ответом (проверить): ${answerMismatch.length}`);
+if (answerMismatch.length) console.log("  " + answerMismatch.join("\n  "));
 
 const ok =
   missingChoices.length === 0 &&
