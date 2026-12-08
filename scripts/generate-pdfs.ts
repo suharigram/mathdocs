@@ -24,6 +24,9 @@ const labels = {
     answer: "Answer",
     solution: "Solution",
     note: "Note",
+    example: "Example",
+    choices: "Choices",
+    hints: "Hints",
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
     footer: "MathDocs — local study reference",
   },
@@ -35,6 +38,9 @@ const labels = {
     answer: "Ответ",
     solution: "Решение",
     note: "Замечание",
+    example: "Пример",
+    choices: "Варианты ответа",
+    hints: "Подсказки",
     difficulty: { easy: "Лёгкая", medium: "Средняя", hard: "Сложная" },
     footer: "MathDocs — локальный учебный справочник",
   },
@@ -109,6 +115,31 @@ function drawBlock(doc: PDFKit.PDFDocument, block: Block, lang: Lang): void {
       doc.fillColor(GRAY).font("sans-italic").fontSize(9.5);
       doc.text(text, x + 14, y + 2, { width: width - 20, lineGap: 2 });
       doc.y = y + h + 10;
+      break;
+    }
+    case "example": {
+      ensureSpace(doc, 60);
+      const startY = doc.y;
+      doc.font("sans-bold").fontSize(9).fillColor(ACCENT);
+      doc.text(labels[lang].example.toUpperCase(), x, doc.y, { characterSpacing: 1 });
+      doc.moveDown(0.2);
+      doc.font("sans-bold").fontSize(10.5).fillColor(INK);
+      doc.text(block.problem[lang], x, doc.y, { width, lineGap: 2 });
+      doc.moveDown(0.3);
+      doc.font("sans").fontSize(10).fillColor(INK);
+      block.steps.forEach((s, i) => {
+        ensureSpace(doc, 18);
+        doc.fillColor(ACCENT).font("sans-bold").text(`${i + 1}.`, x + 4, doc.y, { continued: true, width: 16 });
+        doc.fillColor(INK).font("sans").text(` ${s[lang]}`, { width: width - 22, lineGap: 2 });
+        doc.moveDown(0.15);
+      });
+      doc.moveDown(0.2);
+      doc.font("sans-bold").fontSize(10).fillColor(INK);
+      doc.text(`${labels[lang].answer}: `, x, doc.y, { continued: true });
+      doc.font("sans").fillColor(ACCENT).text(block.answer[lang], { width: width - 4 });
+      const endY = doc.y;
+      doc.rect(x, startY - 4, 2, endY - startY + 8).fill(ACCENT);
+      doc.moveDown(0.6);
       break;
     }
   }
@@ -211,6 +242,32 @@ function buildPdf(section: Section, lang: Lang, outFile: string): Promise<void> 
       doc.font("sans").fontSize(10.5).fillColor(INK);
       doc.text(pr.question[lang], x, doc.y, { width, lineGap: 2 });
       doc.moveDown(0.3);
+      if (lang === "ru" && pr.choices && pr.choices.length > 0) {
+        doc.font("sans-bold").fontSize(9.5).fillColor(GRAY);
+        doc.text(`${L.choices}:`, x, doc.y);
+        doc.moveDown(0.15);
+        doc.font("sans").fontSize(10).fillColor(INK);
+        const letters = ["А", "Б", "В", "Г", "Д", "Е"];
+        pr.choices.forEach((c, ci) => {
+          ensureSpace(doc, 16);
+          doc.fillColor(ACCENT).font("sans-bold").text(`${letters[ci]})`, x + 4, doc.y, { continued: true, width: 18 });
+          doc.fillColor(INK).font("sans").text(` ${c.text}`, { width: width - 24, lineGap: 1 });
+          doc.moveDown(0.1);
+        });
+        doc.moveDown(0.2);
+      }
+      if (lang === "ru" && pr.hints && pr.hints.length > 0) {
+        doc.font("sans-bold").fontSize(9.5).fillColor(GRAY);
+        doc.text(`${L.hints}:`, x, doc.y);
+        doc.moveDown(0.15);
+        doc.font("sans-italic").fontSize(9.5).fillColor(GRAY);
+        pr.hints.forEach((h, hi) => {
+          ensureSpace(doc, 16);
+          doc.text(`${hi + 1}. ${h}`, x + 4, doc.y, { width: width - 8, lineGap: 1 });
+          doc.moveDown(0.1);
+        });
+        doc.moveDown(0.2);
+      }
       doc.font("sans-bold").fontSize(10).fillColor(INK);
       doc.text(`${L.answer}: `, x, doc.y, { continued: true });
       doc.font("sans").fillColor("#3B5CF6").text(pr.answer[lang]);

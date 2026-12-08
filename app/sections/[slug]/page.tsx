@@ -5,7 +5,7 @@ import { getSection, sections } from "@/lib/content";
 import { sectionGlyphs } from "@/lib/section-meta";
 import Blocks from "@/components/Blocks";
 import PdfButtons from "@/components/PdfButtons";
-import ProblemCard from "@/components/ProblemCard";
+import ProblemSet from "@/components/ProblemSet";
 
 export function generateStaticParams() {
   return sections.map((s) => ({ slug: s.slug }));
@@ -18,8 +18,8 @@ export async function generateMetadata({
   const section = getSection(slug);
   if (!section) return {};
   return {
-    title: section.title.en,
-    description: section.tagline.en,
+    title: section.title.ru,
+    description: section.tagline.ru,
   };
 }
 
@@ -38,10 +38,10 @@ export default async function SectionPage({
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <nav className="mb-6 text-sm text-muted">
         <Link href="/" className="hover:text-brand-dark">
-          Sections
+          Разделы
         </Link>
         <span className="mx-2">/</span>
-        <span className="text-ink">{section.title.en}</span>
+        <span className="text-ink">{section.title.ru}</span>
       </nav>
 
       <header className="border-b border-line pb-8">
@@ -51,13 +51,13 @@ export default async function SectionPage({
           </span>
           <div>
             <h1 className="text-3xl font-bold tracking-tight">
-              {section.title.en}
+              {section.title.ru}
             </h1>
-            <p className="mt-0.5 text-muted">{section.tagline.en}</p>
+            <p className="mt-0.5 text-muted">{section.tagline.ru}</p>
           </div>
         </div>
         <p className="mt-5 max-w-3xl leading-relaxed text-muted">
-          {section.description.en}
+          {section.description.ru}
         </p>
         <div className="mt-6">
           <PdfButtons slug={section.slug} />
@@ -66,13 +66,13 @@ export default async function SectionPage({
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
         <div>
-          <h2 className="mb-6 text-xl font-bold tracking-tight">Theory</h2>
+          <h2 className="mb-6 text-xl font-bold tracking-tight">Теория</h2>
           <div className="space-y-12">
             {section.topics.map((t, i) => (
               <section key={t.id} id={t.id} className="scroll-mt-24">
                 <h3 className="mb-4 flex items-baseline gap-2 text-lg font-semibold">
                   <span className="font-mono text-brand">{i + 1}.</span>
-                  {t.title.en}
+                  {t.title.ru}
                 </h3>
                 <Blocks blocks={t.blocks} />
               </section>
@@ -82,21 +82,18 @@ export default async function SectionPage({
           <section id="practice" className="mt-14 scroll-mt-24">
             <div className="mb-2 flex items-center gap-3">
               <h2 className="text-xl font-bold tracking-tight">
-                Practice problems
+                Задачи для закрепления
               </h2>
               <span className="rounded-full bg-brand-light px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
                 {section.problems.length}
               </span>
             </div>
             <p className="mb-6 text-sm text-muted">
-              Try each problem before revealing the answer. Solutions show the
-              full reasoning.
+              Выбери вариант ответа. Ошибся — будет объяснение и попытка снова.
+              Застрял — открой подсказку. После верного ответа доступен полный
+              разбор.
             </p>
-            <div className="space-y-4">
-              {section.problems.map((p, i) => (
-                <ProblemCard key={p.id} problem={p} index={i} />
-              ))}
-            </div>
+            <ProblemSet problems={section.problems} />
           </section>
 
           <nav className="mt-14 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
@@ -105,9 +102,9 @@ export default async function SectionPage({
                 href={`/sections/${prev.slug}`}
                 className="group rounded-lg border border-line bg-surface p-4 transition-colors hover:border-brand/60"
               >
-                <p className="font-mono text-xs text-muted">← previous</p>
+                <p className="font-mono text-xs text-muted">← предыдущий</p>
                 <p className="mt-1 font-semibold group-hover:text-brand-dark">
-                  {prev.title.en}
+                  {prev.title.ru}
                 </p>
               </Link>
             ) : (
@@ -118,9 +115,9 @@ export default async function SectionPage({
                 href={`/sections/${next.slug}`}
                 className="group rounded-lg border border-line bg-surface p-4 text-right transition-colors hover:border-brand/60"
               >
-                <p className="font-mono text-xs text-muted">next →</p>
+                <p className="font-mono text-xs text-muted">следующий →</p>
                 <p className="mt-1 font-semibold group-hover:text-brand-dark">
-                  {next.title.en}
+                  {next.title.ru}
                 </p>
               </Link>
             )}
@@ -131,7 +128,7 @@ export default async function SectionPage({
           <div className="sticky top-24 space-y-6">
             <div className="rounded-lg border border-line bg-surface p-4">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
-                On this page
+                На этой странице
               </p>
               <ul className="space-y-2 text-sm">
                 {section.topics.map((t, i) => (
@@ -143,7 +140,7 @@ export default async function SectionPage({
                       <span className="mr-1.5 font-mono text-xs text-brand">
                         {i + 1}.
                       </span>
-                      {t.title.en}
+                      {t.title.ru}
                     </a>
                   </li>
                 ))}
@@ -152,14 +149,14 @@ export default async function SectionPage({
                     href="#practice"
                     className="font-medium text-brand-dark hover:underline"
                   >
-                    Practice problems →
+                    Задачи для закрепления →
                   </a>
                 </li>
               </ul>
             </div>
             <div className="rounded-lg border border-line bg-surface p-4">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
-                Offline copies
+                Офлайн-копии
               </p>
               <PdfButtons slug={section.slug} />
             </div>

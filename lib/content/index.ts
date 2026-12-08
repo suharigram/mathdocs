@@ -1,4 +1,5 @@
 import type { Lang, Section } from "../types";
+import { olympiad } from "./olympiad";
 import { arithmetic } from "./arithmetic";
 import { algebra } from "./algebra";
 import { geometry } from "./geometry";
@@ -38,6 +39,7 @@ import { financialMath } from "./financial-math";
 import { physics } from "./physics";
 
 export const sections: Section[] = [
+  olympiad,
   arithmetic,
   algebra,
   geometry,

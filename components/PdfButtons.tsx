@@ -4,20 +4,20 @@ export default function PdfButtons({ slug }: { slug: string }) {
   return (
     <div className="flex flex-wrap gap-2 font-mono text-[13px]">
       <a
-        href={pdfPath(slug, "en")}
+        href={pdfPath(slug, "ru")}
         download
         className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 font-semibold text-bg transition-colors hover:bg-white"
       >
         <DownloadIcon />
-        PDF · English
+        PDF · русский
       </a>
       <a
-        href={pdfPath(slug, "ru")}
+        href={pdfPath(slug, "en")}
         download
         className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-4 py-2 font-semibold text-ink transition-colors hover:border-line-strong hover:bg-raised"
       >
         <DownloadIcon />
-        PDF · Русский
+        PDF · english
       </a>
     </div>
   );

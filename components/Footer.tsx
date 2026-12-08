@@ -11,19 +11,25 @@ export default function Footer() {
           <div>
             <p className="font-semibold text-ink">mathdocs</p>
             <p className="text-xs text-faint">
-              math reference · bilingual pdfs · offline ready
+              математика на русском · задачи с подсказками · pdf офлайн
             </p>
           </div>
         </div>
         <nav className="flex gap-5 text-muted">
           <Link href="/" className="transition-colors hover:text-brand">
-            sections
+            разделы
           </Link>
           <Link href="/practice" className="transition-colors hover:text-brand">
-            practice
+            практика
+          </Link>
+          <Link
+            href="/sections/olympiad"
+            className="transition-colors hover:text-brand"
+          >
+            олимпиады
           </Link>
           <Link href="/downloads" className="transition-colors hover:text-brand">
-            downloads
+            pdf
           </Link>
         </nav>
       </div>

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "sections" },
-  { href: "/practice", label: "practice" },
-  { href: "/downloads", label: "downloads" },
+  { href: "/", label: "разделы" },
+  { href: "/practice", label: "практика" },
+  { href: "/sections/olympiad", label: "олимпиады" },
+  { href: "/downloads", label: "pdf" },
 ];
 
 export default function Header() {
@@ -26,7 +27,9 @@ export default function Header() {
           {links.map((l) => {
             const active =
               l.href === "/"
-                ? pathname === "/" || pathname.startsWith("/sections")
+                ? pathname === "/" ||
+                  (pathname.startsWith("/sections") &&
+                    !pathname.startsWith("/sections/olympiad"))
                 : pathname.startsWith(l.href);
             return (
               <Link

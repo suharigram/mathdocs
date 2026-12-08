@@ -1,4 +1,11 @@
-import type { Bilingual, Block, Difficulty, Problem, Topic } from "../types";
+import type {
+  Bilingual,
+  Block,
+  Choice,
+  Difficulty,
+  Problem,
+  Topic,
+} from "../types";
 
 export const bi = (en: string, ru: string): Bilingual => ({ en, ru });
 
@@ -29,12 +36,36 @@ export const note = (en: string, ru: string): Block => ({
   text: bi(en, ru),
 });
 
+export const example = (
+  problemEn: string,
+  problemRu: string,
+  steps: [string, string][],
+  answerEn: string,
+  answerRu: string,
+): Block => ({
+  type: "example",
+  problem: bi(problemEn, problemRu),
+  steps: steps.map(([en, ru]) => bi(en, ru)),
+  answer: bi(answerEn, answerRu),
+});
+
 export const topic = (
   id: string,
   titleEn: string,
   titleRu: string,
   blocks: Block[],
 ): Topic => ({ id, title: bi(titleEn, titleRu), blocks });
+
+export const ch = (text: string, correct: boolean, feedback?: string): Choice => ({
+  text,
+  correct,
+  feedback,
+});
+
+export interface ProblemExtra {
+  choices?: Choice[];
+  hints?: string[];
+}
 
 export const prob = (
   id: string,
@@ -45,10 +76,13 @@ export const prob = (
   answerRu: string,
   solutionEn: string,
   solutionRu: string,
+  extra?: ProblemExtra,
 ): Problem => ({
   id,
   difficulty,
   question: bi(questionEn, questionRu),
   answer: bi(answerEn, answerRu),
   solution: bi(solutionEn, solutionRu),
+  choices: extra?.choices,
+  hints: extra?.hints,
 });

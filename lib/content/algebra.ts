@@ -1,5 +1,5 @@
 import type { Section } from "../types";
-import { formula, list, note, p, prob, topic } from "./helpers";
+import { ch, example, formula, list, note, p, prob, topic } from "./helpers";
 
 export const algebra: Section = {
   slug: "algebra",
@@ -51,6 +51,34 @@ export const algebra: Section = {
         "Формулы Виета связывают корни с коэффициентами: x₁ + x₂ = −b/a и x₁·x₂ = c/a. Они удобны для проверки ответов и составления уравнений по известным корням.",
       ),
     ]),
+    topic("monomials", "Monomials and Standard Form", "Одночлены и стандартный вид", [
+      p(
+        "A monomial is a product of a number (the coefficient), variables, and their powers — for example 3x²y. Its standard form puts the coefficient first and combines each variable's powers. The degree of a monomial is the sum of the variables' exponents.",
+        "Одночлен — это произведение числа (коэффициента), переменных и их степеней, например 3x²y. Стандартный вид: коэффициент впереди, степени каждой переменной объединены. Степень одночлена — сумма показателей переменных.",
+      ),
+      formula(
+        "3x^2y \\cdot 2xy^3 = 6x^3y^4, \\qquad (2x^2y)^3 = 8x^6y^3",
+        "3x²y · 2xy³ = 6x³y⁴;   (2x²y)³ = 8x⁶y³",
+        "Multiplying monomials and raising to a power",
+        "Умножение одночленов и возведение в степень",
+      ),
+      example(
+        "Bring the monomial 3x · 2x²y to standard form and find its coefficient and degree.",
+        "Приведите одночлен 3x · 2x²y к стандартному виду и найдите его коэффициент и степень.",
+        [
+          ["Multiply the coefficients: 3 · 2 = 6.", "Перемножаем коэффициенты: 3 · 2 = 6."],
+          ["Combine the powers of x: x · x² = x³; the y stays as y.", "Объединяем степени x: x · x² = x³; y остаётся."],
+          ["Standard form is 6x³y; the coefficient is 6.", "Стандартный вид: 6x³y; коэффициент 6."],
+          ["Degree = sum of exponents: 3 + 1 = 4.", "Степень = сумма показателей: 3 + 1 = 4."],
+        ],
+        "6x³y, coefficient 6, degree 4.",
+        "6x³y, коэффициент 6, степень 4.",
+      ),
+      note(
+        "Like terms have the same variable part and can be added: 3x²y + 5x²y = 8x²y. Unlike terms (3x²y and 3xy²) cannot be combined.",
+        "Подобные одночлены имеют одинаковую буквенную часть и складываются: 3x²y + 5x²y = 8x²y. Неподобные (3x²y и 3xy²) сложить нельзя.",
+      ),
+    ]),
     topic("polynomials", "Polynomials and Factoring", "Многочлены и разложение на множители", [
       p(
         "A polynomial is a sum of terms aₙxⁿ + … + a₁x + a₀. Its degree is the highest power with a nonzero coefficient. The Factor Theorem states that (x − r) is a factor exactly when r is a root.",
@@ -71,6 +99,17 @@ export const algebra: Section = {
       note(
         "Factoring turns equations into products: if A·B = 0, then A = 0 or B = 0. This is the key idea behind solving polynomial equations.",
         "Разложение на множители превращает уравнение в произведение: если A·B = 0, то A = 0 или B = 0. Это ключевая идея решения многочленных уравнений.",
+      ),
+      example(
+        "Factor x² − 5x + 6 and solve x² − 5x + 6 = 0.",
+        "Разложите x² − 5x + 6 на множители и решите уравнение x² − 5x + 6 = 0.",
+        [
+          ["Find two numbers with product 6 and sum 5: they are 2 and 3.", "Ищем два числа с произведением 6 и суммой 5: это 2 и 3."],
+          ["So x² − 5x + 6 = (x − 2)(x − 3).", "Значит x² − 5x + 6 = (x − 2)(x − 3)."],
+          ["A product is zero when a factor is zero: x − 2 = 0 or x − 3 = 0.", "Произведение равно нулю, когда множитель равен нулю: x − 2 = 0 или x − 3 = 0."],
+        ],
+        "x = 2 or x = 3.",
+        "x = 2 или x = 3.",
       ),
     ]),
     topic("powers", "Powers and Exponent Rules", "Степени и свойства степеней", [
@@ -225,6 +264,19 @@ export const algebra: Section = {
       "x = 6",
       "Add 7 to both sides: 3x = 18. Divide by 3: x = 6.",
       "Прибавим 7 к обеим частям: 3x = 18. Разделим на 3: x = 6.",
+      {
+        choices: [
+          ch("x = 6", true, "Верно: 3x = 18, x = 6."),
+          ch("x = 4", false, "Ты вычел 7 вместо того, чтобы прибавить: 11 − 7 = 4, но нужно 11 + 7."),
+          ch("x = 18", false, "Это 3x, а не x. Раздели на 3."),
+          ch("x = 3", false, "Проверь: 3·3 − 7 = 2 ≠ 11."),
+        ],
+        hints: [
+          "Перенеси −7 вправо с противоположным знаком: 3x = 11 + 7.",
+          "Получилось 3x = 18.",
+          "Раздели обе части на 3.",
+        ],
+      },
     ),
     prob(
       "a2", "easy",
@@ -234,6 +286,19 @@ export const algebra: Section = {
       "x = 2 или x = 3",
       "Factor: (x − 2)(x − 3) = 0, so x = 2 or x = 3. Check with Vieta: 2 + 3 = 5, 2·3 = 6.",
       "Разложим: (x − 2)(x − 3) = 0, откуда x = 2 или x = 3. Проверка по Виету: 2 + 3 = 5, 2·3 = 6.",
+      {
+        choices: [
+          ch("x = 2 или x = 3", true, "Верно: (x−2)(x−3) = 0."),
+          ch("x = −2 или x = −3", false, "Знаки неверны: сумма корней +5, произведение +6, значит оба корня положительны."),
+          ch("x = 1 или x = 6", false, "Произведение 6 подходит, но сумма 1+6 = 7 ≠ 5."),
+          ch("x = 5 или x = 6", false, "Это коэффициенты, а не корни."),
+        ],
+        hints: [
+          "Найди два числа с произведением 6 и суммой 5.",
+          "Это 2 и 3, значит x² − 5x + 6 = (x − 2)(x − 3).",
+          "Произведение равно нулю, когда x − 2 = 0 или x − 3 = 0.",
+        ],
+      },
     ),
     prob(
       "a3", "medium",
@@ -243,6 +308,19 @@ export const algebra: Section = {
       "x = 7, y = 3",
       "Add the equations: 2x = 14, so x = 7. Substitute back: 7 + y = 10, so y = 3.",
       "Сложим уравнения: 2x = 14, откуда x = 7. Подставим: 7 + y = 10, значит y = 3.",
+      {
+        choices: [
+          ch("x = 7, y = 3", true, "Верно: сложение даёт 2x = 14."),
+          ch("x = 6, y = 4", false, "Сумма 10 подходит, но разность 6−4 = 2 ≠ 4."),
+          ch("x = 8, y = 2", false, "Разность 8−2 = 6 ≠ 4."),
+          ch("x = 5, y = 5", false, "Разность 5−5 = 0 ≠ 4."),
+        ],
+        hints: [
+          "Сложи оба уравнения — y исчезнет.",
+          "Получится 2x = 14, откуда x = 7.",
+          "Подставь x = 7 в первое уравнение: 7 + y = 10.",
+        ],
+      },
     ),
     prob(
       "a4", "medium",
@@ -252,6 +330,19 @@ export const algebra: Section = {
       "x = 3",
       "Write 16 = 2⁴. Then 2^(x+1) = 2⁴ gives x + 1 = 4, so x = 3.",
       "Запишем 16 = 2⁴. Тогда 2^(x+1) = 2⁴ даёт x + 1 = 4, откуда x = 3.",
+      {
+        choices: [
+          ch("x = 3", true, "Верно: x + 1 = 4, x = 3."),
+          ch("x = 4", false, "Ты приравнял x к 4, но в показателе x + 1."),
+          ch("x = 15", false, "Это 16 − 1, но показатель степени не вычитают так."),
+          ch("x = 2", false, "Проверь: 2^(2+1) = 8 ≠ 16."),
+        ],
+        hints: [
+          "Представь 16 как степень двойки: 16 = 2⁴.",
+          "Основания равны, значит равны показатели: x + 1 = 4.",
+          "Вычти 1: x = 3.",
+        ],
+      },
     ),
     prob(
       "a5", "hard",
@@ -261,6 +352,19 @@ export const algebra: Section = {
       "x = 4",
       "Domain: x > 2. Combine: log₂(x(x − 2)) = 3, so x² − 2x = 8, i.e. x² − 2x − 8 = 0. Roots are x = 4 and x = −2; only x = 4 lies in the domain.",
       "ОДЗ: x > 2. Объединим: log₂(x(x − 2)) = 3, значит x² − 2x = 8, т.е. x² − 2x − 8 = 0. Корни x = 4 и x = −2; только x = 4 входит в ОДЗ.",
+      {
+        choices: [
+          ch("x = 4", true, "Верно: единственный корень в ОДЗ x > 2."),
+          ch("x = 4 или x = −2", false, "x = −2 не входит в ОДЗ: логарифм от отрицательного числа не определён."),
+          ch("x = −2", false, "Это посторонний корень, он не входит в ОДЗ x > 2."),
+          ch("x = 8", false, "Проверь: log₂8 + log₂6 ≠ 3."),
+        ],
+        hints: [
+          "Запиши ОДЗ: x > 0 и x − 2 > 0, то есть x > 2.",
+          "Сумма логарифмов — логарифм произведения: log₂(x(x−2)) = 3, значит x(x−2) = 2³ = 8.",
+          "Реши x² − 2x − 8 = 0 и отбрось корни, не входящие в ОДЗ.",
+        ],
+      },
     ),
     prob(
       "a6", "medium",
@@ -270,6 +374,19 @@ export const algebra: Section = {
       "−1 < x < 4",
       "|2x − 3| < 5 means −5 < 2x − 3 < 5, so −2 < 2x < 8, giving −1 < x < 4.",
       "|2x − 3| < 5 означает −5 < 2x − 3 < 5, значит −2 < 2x < 8, откуда −1 < x < 4.",
+      {
+        choices: [
+          ch("−1 < x < 4", true, "Верно: двойное неравенство −5 < 2x−3 < 5."),
+          ch("x < 4", false, "Потеряна нижняя граница: модуль даёт два ограничения."),
+          ch("x > −1", false, "Потеряна верхняя граница."),
+          ch("−4 < x < 1", false, "Знаки сдвинуты неверно: прибавляй 3, а не вычитай."),
+        ],
+        hints: [
+          "|A| < 5 означает −5 < A < 5. Подставь A = 2x − 3.",
+          "Прибавь 3 ко всем частям: −2 < 2x < 8.",
+          "Раздели на 2: −1 < x < 4.",
+        ],
+      },
     ),
   ],
 };

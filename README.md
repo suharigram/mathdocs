@@ -1,75 +1,77 @@
 # MathDocs
 
-A mathematics reference website built with **Next.js** (App Router, TypeScript, Tailwind CSS v4). The site language is **English**; every section ships with downloadable **PDFs in English and Russian**, generated locally and stored in `public/pdfs/`.
+Интерактивный учебник математики **на русском** в духе Brilliant: теория, понятные примеры и задачи с вариантами ответа, пошаговыми подсказками и разбором. Построен на **Next.js** (App Router, TypeScript, Tailwind CSS v4). Каждый раздел также доступен как **PDF на русском и английском** — они генерируются локально и лежат в `public/pdfs/`.
 
-## Sections
+## Разделы
 
-37 sections covering the full spectrum of mathematics, ordered from foundations to advanced topics:
+38 разделов — от школьных основ до олимпиад и advanced-тем:
 
-Arithmetic & Pre-Algebra · Algebra · Geometry · Trigonometry · Sequences & Series · Calculus · Multivariable Calculus · Vector Calculus · Differential Equations · PDEs · Linear Algebra · Abstract Algebra · Number Theory · Cryptography · Discrete Mathematics · Mathematical Logic · Set Theory · Category Theory · Probability & Statistics · Stochastic Processes · Real Analysis · Measure Theory · Functional Analysis · Complex Analysis · Special Functions · Topology · Differential Geometry · Algebraic Geometry · Dynamical Systems & Chaos · Fractal Geometry · Numerical Analysis · Optimization · Calculus of Variations · Game Theory · Information Theory · Financial Mathematics · Physics
+Олимпиадная математика · Арифметика и предаалгебра · Алгебра · Геометрия · Тригонометрия · Последовательности и ряды · Математический анализ · Многомерный анализ · Векторный анализ · Дифференциальные уравнения · Уравнения в частных производных · Линейная алгебра · Абстрактная алгебра · Теория чисел · Криптография · Дискретная математика · Математическая логика · Теория множеств · Теория категорий · Теория вероятностей и статистика · Случайные процессы · Вещественный анализ · Теория меры · Функциональный анализ · Комплексный анализ · Специальные функции · Топология · Дифференциальная геометрия · Алгебраическая геометрия · Динамические системы и хаос · Фракталы · Численные методы · Оптимизация · Вариационное исчисление · Теория игр · Теория информации · Финансовая математика · Физика
 
-Each section contains:
+Каждый раздел содержит:
 
-- **Theory** — core topics with formulas rendered by KaTeX, lists, and notes
-- **Practice problems** — 5–7 problems per section (easy / medium / hard) with interactive answer & solution reveal
-- **PDF downloads** — one English and one Russian PDF per section (theory + all problems with answers and solutions)
+- **Теорию** — темы с формулами (KaTeX), списками, заметками и подробными примерами по шагам
+- **Задачи** — интерактивные: выбор варианта ответа, мгновенная обратная связь, пошаговые подсказки и полный разбор после верного ответа. Прогресс сохраняется в браузере.
+- **PDF** — по одному на русском и английском (теория + все задачи с ответами и решениями)
 
-## Pages
+## Страницы
 
-| Route              | Description                                        |
-| ------------------ | -------------------------------------------------- |
-| `/`                | Hero, section cards, stats, how-it-works           |
-| `/sections/[slug]` | Theory, formulas, practice problems, PDF buttons   |
-| `/practice`        | All 50 problems with section/difficulty filters    |
-| `/downloads`       | Table of all 74 PDFs with sizes and download links |
+| Маршрут            | Описание                                            |
+| ------------------ | --------------------------------------------------- |
+| `/`                | Главная, карточки разделов, статистика, как это работает |
+| `/sections/[slug]` | Теория, примеры, интерактивные задачи, PDF          |
+| `/practice`        | Все задачи с фильтрами по разделу/сложности и общим прогрессом |
+| `/downloads`       | Таблица всех PDF с размерами и ссылками             |
 
-## Commands
-
-```bash
-npm run dev          # development server
-npm run build        # production build (type-check included)
-npm run start        # production server (add -- -p <port> to change port)
-npm run lint         # ESLint
-npm run pdfs         # regenerate all 74 PDFs from site content
-npm run check:glyphs # verify DejaVu font covers every content character
-```
-
-> Note: on this machine port 3000 is used by Gitea and 3001 by another Next.js app — use e.g. `npm run start -- -p 3002`.
-
-## Content model
-
-All content is bilingual (`en` / `ru`) and lives in `lib/content/*.ts`:
-
-- `lib/types.ts` — `Section`, `Topic`, `Block`, `Problem` types
-- `lib/content/helpers.ts` — compact constructors (`p`, `formula`, `list`, `note`, `topic`, `prob`)
-- Web pages render the English fields; formulas use LaTeX via KaTeX
-- PDFs render either language; formulas use Unicode strings (DejaVu Sans covers Cyrillic + math symbols)
-
-To add or edit material: change the section file, then run `npm run pdfs` to refresh the PDFs.
-
-## Deploy to Vercel
-
-The project is Vercel-ready: standard Next.js App Router, no environment variables, no external services. The 74 PDFs and the DejaVu fonts are committed to the repo, so the deployed site serves them as static assets without any build-time generation.
-
-**Option A — Git integration (recommended):**
-
-1. Push this repo to GitHub/GitLab/Bitbucket.
-2. Import it at [vercel.com/new](https://vercel.com/new).
-3. Vercel auto-detects Next.js; keep the defaults (`npm run build`, output `.next`). Deploy.
-
-**Option B — Vercel CLI:**
+## Команды
 
 ```bash
-npx vercel        # preview deployment
-npx vercel --prod # production deployment
+npm run dev               # dev-сервер
+npm run build             # production-сборка (включая проверку типов)
+npm run start             # production-сервер (добавьте -- -p <port>)
+npm run lint              # ESLint
+npm run pdfs              # перегенерировать все PDF из контента
+npm run check:glyphs      # проверить покрытие символов шрифтом DejaVu
+npm run check:interactive # проверить, что все задачи имеют варианты и подсказки
 ```
 
-Notes:
+> Примечание: на этой машине порт 3000 занят другим сервисом — используйте, например, `npm run start -- -p 3002`.
 
-- `next/font/google` (Geist) is fetched at build time — works out of the box on Vercel.
-- After editing content locally, run `npm run pdfs` and commit the refreshed PDFs before deploying.
-- Node.js ≥ 20.9 is required (Vercel's default runtime is fine).
+## Модель контента
 
-## PDF generation
+Контент живёт в `lib/content/*.ts`. Теория двуязычна (`en` / `ru`), интерактивный слой (варианты, подсказки) — на русском:
 
-`scripts/generate-pdfs.ts` (pdfkit) builds A4 documents with opencode-style blue accents, formula boxes, notes, and a full problem set with answers and solutions. Fonts are bundled in `scripts/fonts/` (DejaVu Sans). Output: `public/pdfs/<slug>-<en|ru>.pdf`.
+- `lib/types.ts` — типы `Section`, `Topic`, `Block`, `Problem`, `Choice`
+- `lib/content/helpers.ts` — конструкторы (`p`, `formula`, `list`, `note`, `example`, `topic`, `prob`, `ch`)
+- Веб-страницы рендерят русские поля; формулы — LaTeX через KaTeX
+- PDF рендерят оба языка; формулы — Unicode (DejaVu Sans покрывает кириллицу и матсимволы)
+- `lib/use-progress.ts` — сохранение решённых задач в `localStorage`
+
+Чтобы добавить/изменить материал: правьте файл раздела, затем `npm run pdfs` для обновления PDF.
+
+## Деплой на Vercel
+
+Проект готов к Vercel: стандартный Next.js App Router, без env-переменных и внешних сервисов. PDF и шрифты DejaVu закоммичены, поэтому отдаются как статика без генерации при сборке.
+
+**Вариант А — Git-интеграция (рекомендуется):**
+
+1. Запушьте репозиторий на GitHub/GitLab/Bitbucket.
+2. Импортируйте на [vercel.com/new](https://vercel.com/new).
+3. Vercel сам определит Next.js; оставьте настройки по умолчанию (`npm run build`, выход `.next`). Deploy.
+
+**Вариант Б — Vercel CLI:**
+
+```bash
+npx vercel        # preview
+npx vercel --prod # production
+```
+
+Примечания:
+
+- `next/font/google` (Geist, включая кириллицу) подхватывается при сборке — на Vercel работает из коробки.
+- После правок контента запускайте `npm run pdfs` и коммитьте обновлённые PDF перед деплоем.
+- Node.js ≥ 20.9.
+
+## Генерация PDF
+
+`scripts/generate-pdfs.ts` (pdfkit) собирает A4-документы с синим акцентом, блоками формул, заметок, примеров и полным набором задач (варианты, подсказки, ответы, решения). Шрифты в `scripts/fonts/` (DejaVu Sans). Выход: `public/pdfs/<slug>-<en|ru>.pdf`.

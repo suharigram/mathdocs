@@ -7,27 +7,28 @@ import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "MathDocs — Mathematics Reference",
+    default: "MathDocs — математика на русском",
     template: "%s — MathDocs",
   },
   description:
-    "Documentation for every branch of mathematics: algebra, geometry, calculus, physics and more. Theory, worked examples, practice problems, and downloadable PDFs in English and Russian.",
+    "Интерактивный учебник математики на русском: от арифметики до олимпиад. Теория, понятные примеры, задачи с подсказками и разбором в формате Brilliant.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ru"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-body">

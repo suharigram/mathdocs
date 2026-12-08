@@ -1,4 +1,5 @@
 export const sectionGlyphs: Record<string, string> = {
+  olympiad: "★",
   arithmetic: "+",
   algebra: "x²",
   geometry: "△",

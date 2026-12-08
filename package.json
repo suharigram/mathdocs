@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "pdfs": "tsx scripts/generate-pdfs.ts",
-    "check:glyphs": "tsx scripts/check-glyphs.ts"
+    "check:glyphs": "tsx scripts/check-glyphs.ts",
+    "check:interactive": "tsx scripts/check-interactive.ts"
   },
   "dependencies": {
     "katex": "^0.19.1",
